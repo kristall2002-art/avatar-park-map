@@ -165,7 +165,9 @@ input[type=email]:focus{border-color:var(--acc)}
 <script>
 (function () {
   var API = 'https://rinazolotareva.ru/avatar-api/';
-  var P = new URLSearchParams(location.search).get('p') === 'max' ? 'max' : 'tg';
+  // ?p=max/tg из адреса; без него MAX узнаём по #WebAppData= (у Telegram — #tgWebAppData=), на случай ссылки без ?p=max в кабинете MAX
+  var Q = new URLSearchParams(location.search).get('p');
+  var P = (Q === 'max' || (Q !== 'tg' && /(^#|&)WebAppData=/.test(location.hash))) ? 'max' : 'tg';
   var BOT = P === 'max' ? 'https://max.ru/id780453702801_bot' : 'https://t.me/Avatarparkmap_bot';
   var PRODUCTS = {
     ru: {title: 'Только карта парка Аватар с переводом на русский', price: 250, stars: 150, img: '../img/frag_ru_avatar.jpg'},
