@@ -65,7 +65,9 @@ input[type=email]:focus{border-color:var(--acc)}
 <div class="wrap">
 
 <!-- Витрина -->
-<section id="s-store">
+<div class="spin" id="boot"></div>
+
+<section id="s-store" class="hide">
   <h1>Карты Чжанцзяцзе на русском</h1>
   <p class="sub">PDF на телефон: скачиваете сразу после оплаты, открываются без интернета</p>
 
@@ -179,6 +181,7 @@ input[type=email]:focus{border-color:var(--acc)}
 
   function show(name) {
     document.querySelectorAll('section').forEach(function (s) { s.classList.add('hide'); });
+    $('boot').classList.add('hide');
     $('s-' + name).classList.remove('hide');
     window.scrollTo(0, 0);
     var back = W && W.BackButton;
@@ -315,10 +318,15 @@ input[type=email]:focus{border-color:var(--acc)}
     show('store');
   }
   if ((P === 'max' && window.WebApp) || (P === 'tg' && window.Telegram && window.Telegram.WebApp)) { start(); return; }
-  var sc = document.createElement('script');
-  sc.src = P === 'max' ? 'https://st.max.ru/js/max-web-app.js' : 'https://telegram.org/js/telegram-web-app.js';
-  sc.onload = start; sc.onerror = start;
-  document.head.appendChild(sc);
+  // Скрипт Telegram лежит рядом со страницей: telegram.org из России открывается не всегда и медленно (проверка 01.12.2026).
+  function load(urls) {
+    var sc = document.createElement('script');
+    sc.src = urls[0];
+    sc.onload = start;
+    sc.onerror = function () { urls.length > 1 ? load(urls.slice(1)) : start(); };
+    document.head.appendChild(sc);
+  }
+  load(P === 'max' ? ['https://st.max.ru/js/max-web-app.js'] : ['telegram-web-app.js', 'https://telegram.org/js/telegram-web-app.js']);
 })();
 </script>
 </body>
