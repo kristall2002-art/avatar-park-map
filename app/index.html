@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Карты Чжанцзяцзе на русском</title>
+<!-- Мини-приложение карт в Telegram (?p=tg) и MAX (?p=max) — решение Сергея 01.12.2026.
+     Заказы — через посредника на хостинге Рины к API бота (~/avatarparkmap-bot: bot.py, miniapp.py, max/app_api.py). -->
+<style>
+:root{--acc:#2a8bf2;--acc2:#2a8bf2;--bg:#f1f2f6;--card:#fff;--text:#14141e;--muted:#6e707a;--line:#e6e7ec;--r:18px}
+body.max{--acc:#405cff;--acc2:#8c46f5;--bg:#f2f3f8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:24px;line-height:1.2;margin:4px 4px 6px;font-weight:800}
+h2{font-size:21px;margin:4px 4px 14px;font-weight:800}
+.sub{color:var(--muted);font-size:15px;margin:0 4px 16px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 6px 18px rgba(20,30,60,.08);overflow:hidden;margin-bottom:16px}
+.card .pic{display:block;width:100%;height:150px;object-fit:cover;background:#e9ebf0}
+.strip{display:flex;height:140px;gap:2px;background:#fff;position:relative}
+.strip img{flex:1;min-width:0;object-fit:cover}
+.badge{position:absolute;left:12px;top:12px;background:#ffc828;color:#281e00;font-weight:700;font-size:13px;padding:5px 12px;border-radius:14px}
+.body{padding:14px 16px 16px}
+.title{font-weight:700;font-size:18px;line-height:1.25;margin:0 0 6px}
+.text{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.price{font-size:26px;font-weight:800;margin:2px 0 12px}
+.price small{font-size:14px;font-weight:500;color:var(--muted);margin-left:8px}
+.star{color:#ffb000}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px 12px;font:inherit;font-weight:650;font-size:16px;color:#fff;background:var(--acc);cursor:pointer;text-align:center;text-decoration:none}
+body.max .btn{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.btn.ghost{background:#fff!important;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.btn.stars{background:#fff!important;color:#14141e;box-shadow:inset 0 0 0 2px #ffb000}
+.btn+.btn{margin-top:10px}
+.btn[disabled]{opacity:.55}
+.links{text-align:center;margin:6px 0 4px;font-size:15px}
+a.lnk,.lnk{color:var(--acc);text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;padding:4px}
+.sum{display:flex;gap:12px;align-items:center;padding:12px}
+.sum img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}
+.sum .title{font-size:15.5px;margin:0 0 4px}
+.sum .p{font-weight:800;font-size:19px}
+label{display:block;font-weight:700;margin:18px 4px 8px}
+input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1.5px solid #d6d8e2;background:#fff;outline:none}
+input[type=email]:focus{border-color:var(--acc)}
+.note{color:var(--muted);font-size:13.5px;margin:8px 4px 0}
+.center{text-align:center}
+.ok{width:84px;height:84px;border-radius:50%;background:#34c759;margin:18px auto 10px;display:flex;align-items:center;justify-content:center}
+.ok svg{width:46px;height:46px}
+.spin{width:44px;height:44px;border:4px solid #dfe2ea;border-top-color:var(--acc);border-radius:50%;margin:24px auto 14px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.big{font-size:26px;font-weight:800;margin:4px 0}
+.files .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.files .row:first-child{border-top:0}
+.pdf{width:44px;height:44px;border-radius:10px;background:#eb483c;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.files .n{flex:1;min-width:0}
+.files .n b{display:block;font-size:15px}
+.files .n span{color:var(--muted);font-size:13px}
+.dl{width:42px;height:42px;border-radius:50%;border:0;background:#e8f0ff;color:var(--acc);font-size:20px;font-weight:700;cursor:pointer;flex:none}
+.gal img{display:block;width:100%;border-radius:14px;margin-bottom:12px;background:#e9ebf0}
+.hide{display:none!important}
+.msg{background:#fff7e0;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Витрина -->
+<section id="s-store">
+  <h1>Карты Чжанцзяцзе на русском</h1>
+  <p class="sub">PDF на телефон: скачиваете сразу после оплаты, открываются без интернета</p>
+
+  <div class="card">
+    <img class="pic" src="../img/frag_ru_avatar.jpg" alt="Карта парка Аватар на русском">
+    <div class="body">
+      <p class="title">Только карта парка Аватар с переводом на русский</p>
+      <p class="text">71 название, входы и гора Аватар выделены, цены на лифт «Байлун», канатные дороги и поезд</p>
+      <div class="price">250 ₽<small class="tgonly">или <span class="star">★</span> 150 звёзд</small></div>
+      <button class="btn" data-buy="ru">Купить карту парка Аватар на русском за 250 ₽</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="strip">
+      <img src="../img/ru_1_obrazec_sq.jpg" alt=""><img src="../img/tm_2_skhema_sq.jpg" alt=""><img src="../img/frag_nabor_gajd.jpg" alt="">
+      <span class="badge">Всё для поездки</span>
+    </div>
+    <div class="body">
+      <p class="title">Полный набор: 5 карт на русском и маршруты по точкам</p>
+      <p class="text">Парк Аватар, город Чжанцзяцзе, гора Тяньмэнь, её вершина и схема подъёма к Небесным вратам. Маршруты на 1–2 дня: где жить, как добраться, что посмотреть</p>
+      <div class="price">500 ₽<small class="tgonly">или <span class="star">★</span> 300 звёзд</small></div>
+      <button class="btn" data-buy="nabor">Купить набор из 5 карт за 500 ₽</button>
+    </div>
+  </div>
+
+  <div class="links"><button class="lnk" data-go="samples">Примеры страниц</button> · <button class="lnk" data-admin>Написать администратору</button></div>
+</section>
+
+<!-- Оформление -->
+<section id="s-checkout" class="hide">
+  <h2>Оформление заказа</h2>
+  <div class="card sum"><img id="c-img" src="" alt=""><div><p class="title" id="c-title"></p><div class="p" id="c-price"></div></div></div>
+  <label for="email">Куда ещё прислать карты</label>
+  <input type="email" id="email" inputmode="email" autocomplete="email" placeholder="Почта, например name@mail.ru">
+  <p class="note">Без почты карты придут в этот чат. С почтой — на почту.</p>
+  <label>Оплата</label>
+  <button class="btn" data-pay="card" id="b-card"></button>
+  <button class="btn ghost" data-pay="sbp" id="b-sbp"></button>
+  <button class="btn stars tgonly" data-pay="stars" id="b-stars"></button>
+  <div class="msg hide" id="c-msg"></div>
+  <p class="note">Карта и СБП — на странице оплаты «ЮKassa». Если она не открывается: в России выключите VPN, за границей включите VPN через Россию.</p>
+  <div class="links"><button class="lnk" data-admin>Вопрос по оплате — написать администратору</button></div>
+</section>
+
+<!-- Ждём оплату -->
+<section id="s-wait" class="hide center">
+  <div class="spin"></div>
+  <div class="big" id="w-title">Ждём оплату</div>
+  <p class="sub" id="w-text">Страница оплаты открылась в браузере. После оплаты вернитесь сюда — карты появятся здесь и придут в чат.</p>
+  <p class="sub" id="w-order"></p>
+  <button class="btn" id="w-open">Открыть страницу оплаты</button>
+  <button class="btn ghost" data-go="store">Назад к картам</button>
+  <div class="links"><button class="lnk" data-admin>Написать администратору</button></div>
+</section>
+
+<!-- Оплачено -->
+<section id="s-done" class="hide">
+  <div class="center">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="big">Оплачено</div>
+    <p class="sub" id="d-order"></p>
+    <p class="sub" id="d-note"></p>
+  </div>
+  <div class="card files" id="d-files"></div>
+  <button class="btn" id="d-back">Вернуться в чат</button>
+  <div class="links"><button class="lnk" data-admin>Не пришло или не открывается — написать администратору</button></div>
+</section>
+
+<!-- Оплата не прошла -->
+<section id="s-fail" class="hide center">
+  <div class="big" style="margin-top:28px">Оплата не прошла</div>
+  <p class="sub">Деньги не списаны. Попробуйте ещё раз или напишите нам — поможем оформить заказ.</p>
+  <button class="btn" data-go="checkout">Попробовать снова</button>
+  <div class="links"><button class="lnk" data-admin>Написать администратору</button></div>
+</section>
+
+<!-- Примеры страниц -->
+<section id="s-samples" class="hide">
+  <h2>Примеры страниц</h2>
+  <div class="gal" id="gal"></div>
+  <button class="btn" data-go="store">К картам</button>
+</section>
+
+<!-- Открыто не в Telegram и не в MAX -->
+<section id="s-outside" class="hide center">
+  <h2 style="margin-top:24px">Магазин карт открывается в Telegram и MAX</h2>
+  <p class="sub">Откройте его из бота «Карта Парк Аватар» или купите карты на нашем сайте.</p>
+  <a class="btn" href="https://t.me/Avatarparkmap_bot">Открыть в Telegram</a>
+  <a class="btn ghost" href="https://max.ru/id780453702801_bot">Открыть в MAX</a>
+  <div class="links"><a class="lnk" href="https://kristall2002-art.github.io/avatar-park-map/">Наш сайт</a></div>
+</section>
+
+</div>
+<script>
+(function () {
+  var API = 'https://rinazolotareva.ru/avatar-api/';
+  var P = new URLSearchParams(location.search).get('p') === 'max' ? 'max' : 'tg';
+  var BOT = P === 'max' ? 'https://max.ru/id780453702801_bot' : 'https://t.me/Avatarparkmap_bot';
+  var PRODUCTS = {
+    ru: {title: 'Только карта парка Аватар с переводом на русский', price: 250, stars: 150, img: '../img/frag_ru_avatar.jpg'},
+    nabor: {title: 'Полный набор: 5 карт на русском и маршруты по точкам', price: 500, stars: 300, img: '../img/ru_1_obrazec_sq.jpg'}
+  };
+  var SAMPLES = ['ru_1_obrazec_sq', 'ru_2_vhody_legenda_sq', 'ru_3_lift_baylun_sq', 'ru_4_vhod_ulinyuan_sq',
+                 'frag_nabor_gajd', 'tm_1_kak_podnyatsya_sq', 'tm_2_skhema_sq', 'tm_3_ploshchad_sq', 'tm_4_vershina_sq',
+                 'frag_nabor_gorod'];
+  var W = null, init = '', product = 'ru', order = null, payUrl = '', poll = null, pollUntil = 0, pollMethod = '';
+  var $ = function (id) { return document.getElementById(id); };
+  document.body.classList.add(P);
+  if (P !== 'tg') document.querySelectorAll('.tgonly').forEach(function (e) { e.classList.add('hide'); });
+
+  function show(name) {
+    document.querySelectorAll('section').forEach(function (s) { s.classList.add('hide'); });
+    $('s-' + name).classList.remove('hide');
+    window.scrollTo(0, 0);
+    var back = W && W.BackButton;
+    if (back) { (name === 'store' || name === 'done' || name === 'outside') ? back.hide() : back.show(); }
+    if (name !== 'wait') stopPoll();
+  }
+  function openExternal(url) {
+    try { if (W && W.openLink) { W.openLink(url); return; } } catch (e) {}
+    window.open(url, '_blank');
+  }
+  function admin() {
+    var url = BOT + '?start=contact';
+    try {
+      if (P === 'tg' && W && W.openTelegramLink) { W.openTelegramLink(url); return; }
+      if (P === 'max' && W && W.openMaxLink) { W.openMaxLink(url); return; }
+    } catch (e) {}
+    openExternal(url);
+  }
+  function backToChat() {
+    try { if (W && W.close) { W.close(); return; } } catch (e) {}
+    try { if (P === 'max' && W && W.openMaxLink) { W.openMaxLink(BOT); return; } } catch (e) {}
+    location.href = BOT;
+  }
+  function api(path, body) {
+    body.app = P; body.init = init;
+    return fetch(API + path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+      .then(function (r) { return r.json().catch(function () { return {error: 'bad_answer'}; }); });
+  }
+  function say(text) { var m = $('c-msg'); m.textContent = text; m.classList.toggle('hide', !text); }
+  function busy(on) { document.querySelectorAll('[data-pay]').forEach(function (b) { b.disabled = on; }); }
+  var SORRY = 'Оплата сейчас не открылась. Попробуйте через минуту или напишите администратору — поможем оформить заказ.';
+
+  function checkout(key) {
+    product = key; var p = PRODUCTS[key];
+    $('c-img').src = p.img; $('c-title').textContent = p.title; $('c-price').textContent = p.price + ' ₽';
+    $('b-card').textContent = 'Оплатить картой — ' + p.price + ' ₽';
+    $('b-sbp').textContent = 'Оплатить через СБП — ' + p.price + ' ₽';
+    $('b-stars').textContent = 'Оплатить звёздами — ★ ' + p.stars;
+    say(''); busy(false); show('checkout');
+  }
+  function pay(method) {
+    var email = $('email').value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Проверьте адрес почты — похоже, в нём опечатка. Или оставьте поле пустым, тогда карты придут в чат.'); return; }
+    say(''); busy(true);
+    api('app-order', {product: product, email: email, method: method}).then(function (r) {
+      busy(false);
+      if (r.status === 'paid' && r.order_id) { order = r.order_id; startPoll('order'); return waiting('Этот заказ уже оплачен', 'Проверяем и показываем ваши файлы…', false); }
+      if (r.invoice) return stars(r.invoice);
+      if (r.pay_url) {
+        order = r.order_id; payUrl = r.pay_url;
+        $('w-order').textContent = 'Заказ № ' + order + (r.amount ? ' · ' + r.amount + ' ₽' : '');
+        openExternal(payUrl);
+        waiting('Ждём оплату', 'Страница оплаты открылась в браузере. После оплаты вернитесь сюда — карты появятся здесь и придут в чат.', true);
+        startPoll('order'); return;
+      }
+      if (r.error === 'busy') return say('Секунду — заказ уже создаётся. Нажмите ещё раз через пару секунд.');
+      if (r.error === 'free_in_bot') return say('Для вас по акции набор бесплатный — оформите его в чате с ботом, кнопкой «Купить».');
+      if (r.error === 'bad_init') return say('Не получилось узнать вас. Закройте магазин и откройте его снова из чата с ботом.');
+      say(SORRY);
+    }).catch(function () { busy(false); say(SORRY); });
+  }
+  function stars(link) {
+    if (!W || !W.openInvoice) return say(SORRY);
+    W.openInvoice(link, function (st) {
+      if (st === 'paid') { order = null; $('w-order').textContent = ''; waiting('Оплата получена', 'Готовим ваши файлы — это несколько секунд. Они придут и в чат.', false); startPoll('stars'); }
+      else if (st === 'failed') show('fail');
+    });
+  }
+  function waiting(title, text, canOpen) {
+    $('w-title').textContent = title; $('w-text').textContent = text;
+    $('w-open').classList.toggle('hide', !canOpen); show('wait');
+  }
+  function startPoll(method) {
+    stopPoll(); pollMethod = method; pollUntil = Date.now() + 30 * 60 * 1000;
+    poll = setInterval(check, 4000); setTimeout(check, 1500);
+  }
+  function stopPoll() { if (poll) clearInterval(poll); poll = null; }
+  function check() {
+    if (!poll) return;
+    if (Date.now() > pollUntil) { stopPoll(); return; }
+    var body = pollMethod === 'stars' ? {method: 'stars', product: product} : {order_id: order};
+    api('app-status', body).then(function (r) {
+      if (!poll) return;
+      if (r.status === 'paid') return done(r);
+      if (r.status === 'failed') { stopPoll(); show('fail'); }
+    }).catch(function () {});
+  }
+  function done(r) {
+    stopPoll(); order = r.order_id;
+    $('d-order').textContent = 'Заказ № ' + r.order_id;
+    var email = $('email').value.trim();
+    $('d-note').textContent = (email ? 'Карты отправлены на почту ' + email + '.' : 'Карты уже в чате с ботом.') + ' Скачайте их и сюда — откроются без интернета.';
+    var box = $('d-files'); box.innerHTML = '';
+    (r.files || []).forEach(function (f) {
+      var row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<div class="pdf">PDF</div><div class="n"><b></b><span></span></div><button class="dl" aria-label="Скачать">↓</button>';
+      row.querySelector('b').textContent = f.name; row.querySelector('span').textContent = f.size || '';
+      row.querySelector('.dl').onclick = function () { download(f); };
+      box.appendChild(row);
+    });
+    try { W && W.HapticFeedback && W.HapticFeedback.notificationOccurred('success'); } catch (e) {}
+    show('done');
+  }
+  function download(f) {
+    try {
+      if (P === 'tg' && W && W.downloadFile && W.isVersionAtLeast && W.isVersionAtLeast('8.0')) { W.downloadFile({url: f.url, file_name: f.file}); return; }
+      if (P === 'max' && W && W.downloadFile) { W.downloadFile(f.url, f.file); return; }
+    } catch (e) {}
+    openExternal(f.url);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-buy],[data-pay],[data-go],[data-admin]');
+    if (!t) return;
+    if (t.dataset.buy) checkout(t.dataset.buy);
+    else if (t.dataset.pay) pay(t.dataset.pay);
+    else if (t.hasAttribute('data-admin')) admin();
+    else if (t.dataset.go === 'checkout') checkout(product);
+    else show(t.dataset.go);
+  });
+  $('w-open').onclick = function () { if (payUrl) openExternal(payUrl); };
+  $('d-back').onclick = backToChat;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && poll) check(); });
+  $('gal').innerHTML = SAMPLES.map(function (n) { return '<img loading="lazy" src="../img/' + n + '.jpg" alt="Пример страницы">'; }).join('');
+
+  function start() {
+    W = P === 'max' ? window.WebApp : (window.Telegram && window.Telegram.WebApp);
+    init = (W && W.initData) || '';
+    if (!init) { show('outside'); return; }
+    try { W.ready && W.ready(); } catch (e) {}
+    try { W.expand && W.expand(); } catch (e) {}
+    try { if (P === 'tg') { W.setHeaderColor && W.setHeaderColor('#f1f2f6'); W.setBackgroundColor && W.setBackgroundColor('#f1f2f6'); } } catch (e) {}
+    try { W.BackButton && W.BackButton.onClick(function () { show('store'); }); } catch (e) {}
+    show('store');
+  }
+  if ((P === 'max' && window.WebApp) || (P === 'tg' && window.Telegram && window.Telegram.WebApp)) { start(); return; }
+  var sc = document.createElement('script');
+  sc.src = P === 'max' ? 'https://st.max.ru/js/max-web-app.js' : 'https://telegram.org/js/telegram-web-app.js';
+  sc.onload = start; sc.onerror = start;
+  document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>
