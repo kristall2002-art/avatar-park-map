@@ -1645,12 +1645,12 @@ function ymConsent(v){ try { localStorage.setItem('ym_consent', v); } catch (e) 
 (function(){ var v = null; try { v = localStorage.getItem('ym_consent'); } catch (e) {} if (!v) document.getElementById('cookie-consent').style.display='block'; })();
 </script>
 <style>#cookie-consent.ck-hide{display:none!important}</style>
-<script>/* баннер cookie не закрывает тарифы: прячется, пока на экране блок с ценами (06.12.2026) */
+<script>/* баннер cookie не закрывает тарифы и кнопки покупки: прячется, пока они на экране (06.12.2026) */
 (function(){ var b=document.getElementById("cookie-consent"); if(!b||!("IntersectionObserver" in window)) return;
   var on=[]; var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var i=on.indexOf(e.target);
     if(e.isIntersecting&&i<0) on.push(e.target); if(!e.isIntersecting&&i>=0) on.splice(i,1); });
     b.classList.toggle("ck-hide", on.length>0); });
-  document.querySelectorAll(".hero-offers, .offers").forEach(function(el){ io.observe(el); }); })();
+  document.querySelectorAll(".hero-offers, .offers, .buy-btn").forEach(function(el){ io.observe(el); }); })();
 </script>
 <style>@media (max-width: 1380px) { .a11y-panel { transition: opacity .2s } body.offers-in-view .a11y-panel { opacity: 0; pointer-events: none; } }</style>
 <script>/* панель «Крупнее / Светлый фон / язык» прячется, пока на экране цены или кнопки покупки (06.12.2026) */
