@@ -176,7 +176,7 @@ input[type=email]:focus{border-color:var(--acc)}
   var SAMPLES = ['ru_1_obrazec_sq', 'ru_2_vhody_legenda_sq', 'ru_3_lift_baylun_sq', 'ru_4_vhod_ulinyuan_sq',
                  'frag_nabor_gajd', 'tm_1_kak_podnyatsya_sq', 'tm_2_skhema_sq', 'tm_3_ploshchad_sq', 'tm_4_vershina_sq',
                  'frag_nabor_gorod'];
-  var W = null, init = '', product = 'ru', order = null, payUrl = '', poll = null, pollUntil = 0, pollMethod = '';
+  var W = null, init = '', product = 'ru', order = null, payUrl = '', payMethod = 'card', poll = null, pollUntil = 0, pollMethod = '';
   var $ = function (id) { return document.getElementById(id); };
   document.body.classList.add(P);
   if (P !== 'tg') document.querySelectorAll('.tgonly').forEach(function (e) { e.classList.add('hide'); });
@@ -233,7 +233,7 @@ input[type=email]:focus{border-color:var(--acc)}
       if (r.status === 'paid' && r.order_id) { order = r.order_id; startPoll('order'); return waiting('Этот заказ уже оплачен', 'Проверяем и показываем ваши файлы…', false); }
       if (r.invoice) return stars(r.invoice);
       if (r.pay_url) {
-        order = r.order_id; payUrl = r.pay_url;
+        order = r.order_id; payUrl = r.pay_url; payMethod = method;
         $('w-order').textContent = 'Заказ № ' + order + (r.amount ? ' · ' + r.amount + ' ₽' : '');
         openExternal(payUrl);
         waiting('Ждём оплату', 'Страница оплаты открылась в браузере. После оплаты вернитесь сюда — карты появятся здесь и придут в чат.', true);
@@ -304,7 +304,17 @@ input[type=email]:focus{border-color:var(--acc)}
     else if (t.dataset.go === 'checkout') checkout(product);
     else show(t.dataset.go);
   });
-  $('w-open').onclick = function () { if (payUrl) openExternal(payUrl); };
+  // Прежняя ссылка могла перестать работать (карту ввели и не подтвердили): берём новую того же заказа, а не дали — прежнюю.
+  $('w-open').onclick = function () {
+    if (!payUrl) return;
+    var b = $('w-open'); b.disabled = true;
+    api('app-order', {product: product, email: $('email').value.trim(), method: payMethod}).then(function (r) {
+      b.disabled = false;
+      if (r.status === 'paid' && r.order_id) { order = r.order_id; startPoll('order'); return waiting('Этот заказ уже оплачен', 'Проверяем и показываем ваши файлы…', false); }
+      if (r.pay_url) { order = r.order_id; payUrl = r.pay_url; $('w-order').textContent = 'Заказ № ' + order + (r.amount ? ' · ' + r.amount + ' ₽' : ''); }
+      openExternal(payUrl);
+    }).catch(function () { b.disabled = false; openExternal(payUrl); });
+  };
   $('d-back').onclick = backToChat;
   document.addEventListener('visibilitychange', function () { if (!document.hidden && poll) check(); });
   $('gal').innerHTML = SAMPLES.map(function (n) { return '<img loading="lazy" src="../img/' + n + '.jpg" alt="Пример страницы">'; }).join('');
