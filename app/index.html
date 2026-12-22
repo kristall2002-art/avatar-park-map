@@ -256,10 +256,13 @@ input[type=email]:focus{border-color:var(--acc)}
     $('w-title').textContent = title; $('w-text').textContent = text;
     $('w-open').classList.toggle('hide', !canOpen); show('wait');
   }
+  // Статус — раз в 20 с и только пока магазин на экране; вернулись из браузера после оплаты — сразу.
+  // Каждый запрос идёт через хостинг reg.ru, его разгружаем (решение KATE 22.12.2026; было раз в 4 с).
   function startPoll(method) {
     stopPoll(); pollMethod = method; pollUntil = Date.now() + 30 * 60 * 1000;
-    poll = setInterval(check, 4000); setTimeout(check, 1500);
+    poll = setInterval(function () { if (!document.hidden) check(); }, 20000); setTimeout(check, 1500);
   }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && poll) check(); });
   function stopPoll() { if (poll) clearInterval(poll); poll = null; }
   function check() {
     if (!poll) return;
