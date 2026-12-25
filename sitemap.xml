@@ -79,4 +79,34 @@
         <xhtml:link rel="alternate" hreflang="ja" href="https://kristall2002-art.github.io/avatar-park-map/ja/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://kristall2002-art.github.io/avatar-park-map/"/>
     </url>
+    <url>
+        <loc>https://kristall2002-art.github.io/avatar-park-map/kak-dobratsya.html</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kristall2002-art.github.io/avatar-park-map/bilety.html</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kristall2002-art.github.io/avatar-park-map/marshrut.html</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kristall2002-art.github.io/avatar-park-map/tianmen.html</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://kristall2002-art.github.io/avatar-park-map/poezdka.html</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
