@@ -1603,12 +1603,22 @@ function resetPayButtons() {
     b1.disabled = false; b1.textContent = c.pay;
     b2.disabled = false; b2.textContent = sbpLabel(c);
 }
+// Переход из поиска различаем по адресу, откуда пришли: yandex / google; свой сайт — как прямой заход (25.12.2026, замер поиска).
+function refSource() {
+    var r = document.referrer, h = '';
+    if (!r) return 'direct';
+    try { h = new URL(r).hostname; } catch (e) { return 'referral'; }
+    if (/(^|\.)(yandex\.[a-z.]+|ya\.ru)$/.test(h)) return 'yandex';
+    if (/(^|\.)google\.[a-z.]+$/.test(h)) return 'google';
+    if (h === location.hostname) return 'direct';
+    return 'referral';
+}
 // Источник визита: utm_source из ссылки (VK/TG/MAX), запоминаем на сессию.
 function getSource() {
     try {
         var s = new URLSearchParams(location.search).get('utm_source');
         if (s) { sessionStorage.setItem('apm_src', s); return s; }
-        return sessionStorage.getItem('apm_src') || (document.referrer ? 'referral' : 'direct');
+        return sessionStorage.getItem('apm_src') || refSource();
     } catch (e) { return 'direct'; }
 }
 // Свой лёгкий трекинг воронки → /api/track (visit / buy_click / checkout).
