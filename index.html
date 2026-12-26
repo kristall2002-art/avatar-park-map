@@ -16,21 +16,8 @@
     <link rel="alternate" hreflang="x-default" href="https://kristall2002-art.github.io/avatar-park-map/">
     <meta name="robots" content="index, follow">
 
-    <!-- Yandex.Metrika counter: грузится только после «Принять» в окне про cookie (152-ФЗ ст. 9, «Анализ» 25.10.2026) -->
-    <script type="text/javascript">
-        window.ym = window.ym || function(){(window.ym.a=window.ym.a||[]).push(arguments)}; window.ym.l = 1*new Date();
-        function loadYM(){
-            (function(m,e,t,r,i,k,a){
-                m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-                m[i].l=1*new Date();
-                for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-            })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108565991', 'ym');
-            ym(108565991, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-        }
-        try { if (localStorage.getItem('ym_consent') === 'yes') loadYM(); } catch (e) {}
-    </script>
-    <!-- /Yandex.Metrika counter -->
+    <!-- Яндекс Метрика: номера счётчиков и включение после «Принять» в окне про cookie — в ym.js -->
+    <script src="ym.js" defer></script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="product">
@@ -1646,7 +1633,7 @@ function openBuyModal(e) {
     document.getElementById('buyModal').hidden = false;
     document.body.style.overflow = 'hidden';
     track('buy_click');
-    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open', {product: p, lang: document.documentElement.lang || 'ru'});
+    if (window.ymGoal) ymGoal('buy_modal_open', {product: p, lang: document.documentElement.lang || 'ru'});
 }
 // Сбой оплаты: вместо «ошибки» — куда написать (слово Сергея 05.10.2026). Адрес почты не показываем.
 var BUY_HELP = {"fail": "Оплата сейчас не открылась. Напишите нам — поможем оформить заказ:", "title": "Спасибо за покупку!", "done": "Набор придёт на вашу почту двумя письмами в течение нескольких минут — проверьте, что пришли оба, и загляните в «Спам». Не пришло или оплата не прошла? Напишите нам, поможем:"};
@@ -1658,7 +1645,7 @@ function buyHelpLinks() {
 function showBuyHelp(el) {
     el.className = 'buy-error buy-help';
     el.innerHTML = BUY_HELP.fail + '<br>' + buyHelpLinks();
-    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'pay_help_shown');
+    if (window.ymGoal) ymGoal('pay_help_shown');
 }
 // Возврат со страницы оплаты ЮKassa: ?paid=1 — спасибо и контакты.
 function showPaidThanks() {
@@ -1670,7 +1657,7 @@ function showPaidThanks() {
     document.getElementById('buyDone').hidden = false;
     document.getElementById('buyModal').hidden = false;
     document.body.style.overflow = 'hidden';
-    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'payment_return');
+    if (window.ymGoal) ymGoal('payment_return');
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
 }
 function closeBuyModal() {
@@ -1714,7 +1701,7 @@ async function submitBuyOrder(method) {
         var data = await resp.json();
         if (data.pay_url) {
             track('checkout');
-            if (typeof ym === 'function') ym(108565991, 'reachGoal', 'payment_redirect');
+            if (window.ymGoal) ymGoal('payment_redirect');
             window.location.href = data.pay_url;
         } else {
             showBuyHelp(errEl);
@@ -1834,13 +1821,13 @@ document.addEventListener('keydown', function(e) {
                     <span class="delivery-option-sub" id="buyEmailSub">Оплата → карты в письме</span>
                 </span>
             </button>
-            <a href="https://max.ru/id780453702801_bot?start=buy_nabor__site" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
+            <a href="https://max.ru/id780453702801_bot?start=buy_nabor__site" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(window.ymGoal)ymGoal('buy_via_max',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">🟣</span>
                 <span class="delivery-option-text">Купить в MAX
                     <span class="delivery-option-sub" id="buyMaxSub">Оплата → карты в боте</span>
                 </span>
             </a>
-            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor__site" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
+            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor__site" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(window.ymGoal)ymGoal('buy_via_telegram',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">📲</span>
                 <span class="delivery-option-text">Купить в Telegram
                     <span class="delivery-option-sub" id="buyTgSub">Оплата → карты в боте</span>
@@ -1874,7 +1861,7 @@ document.addEventListener('keydown', function(e) {
     </div>
 </div>
 <script>
-function ymConsent(v){ try { localStorage.setItem('ym_consent', v); } catch (e) {} document.getElementById('cookie-consent').style.display='none'; if (v === 'yes') loadYM(); }
+function ymConsent(v){ try { localStorage.setItem('ym_consent', v); } catch (e) {} document.getElementById('cookie-consent').style.display='none'; if (v === 'yes' && window.loadYM) loadYM(); }
 (function(){ var v = null; try { v = localStorage.getItem('ym_consent'); } catch (e) {} if (!v) document.getElementById('cookie-consent').style.display='block'; })();
 </script>
 <style>#cookie-consent.ck-hide{display:none!important}</style>
