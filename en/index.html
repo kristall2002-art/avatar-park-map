@@ -1458,7 +1458,7 @@ function openBuyModal(e) {
     setBuyProduct(p);
     document.getElementById('buyModal').hidden = false;
     document.body.style.overflow = 'hidden';
-    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open');
+    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open', {product: p, lang: document.documentElement.lang || 'ru'});
 }
 // Сбой оплаты: вместо «ошибки» — куда написать (слово Сергея 05.10.2026). Адрес почты не показываем.
 var BUY_HELP = {"fail": "The payment page didn't open. Message us and we'll help you place the order:", "title": "Thank you for your purchase!", "done": "The map will arrive in your inbox within a few minutes — please check Spam too. Didn't get it, or the payment didn't go through? Message us and we'll help:"};
@@ -1597,13 +1597,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span class="delivery-option-sub" id="buyEmailSub">Payment → two letters with maps and routes</span>
                 </span>
             </button>
-            <a href="https://max.ru/id780453702801_bot?start=buy_nabor" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max')">
+            <a href="https://max.ru/id780453702801_bot?start=buy_nabor" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">🟣</span>
                 <span class="delivery-option-text">Buy in MAX
                     <span class="delivery-option-sub" id="buyMaxSub">Payment → maps and routes in the bot</span>
                 </span>
             </a>
-            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram')">
+            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">📲</span>
                 <span class="delivery-option-text">Buy in Telegram
                     <span class="delivery-option-sub" id="buyTgSub">Payment → maps and routes in the bot</span>

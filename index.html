@@ -1646,7 +1646,7 @@ function openBuyModal(e) {
     document.getElementById('buyModal').hidden = false;
     document.body.style.overflow = 'hidden';
     track('buy_click');
-    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open');
+    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open', {product: p, lang: document.documentElement.lang || 'ru'});
 }
 // Сбой оплаты: вместо «ошибки» — куда написать (слово Сергея 05.10.2026). Адрес почты не показываем.
 var BUY_HELP = {"fail": "Оплата сейчас не открылась. Напишите нам — поможем оформить заказ:", "title": "Спасибо за покупку!", "done": "Набор придёт на вашу почту двумя письмами в течение нескольких минут — проверьте, что пришли оба, и загляните в «Спам». Не пришло или оплата не прошла? Напишите нам, поможем:"};
@@ -1834,13 +1834,13 @@ document.addEventListener('keydown', function(e) {
                     <span class="delivery-option-sub" id="buyEmailSub">Оплата → карты в письме</span>
                 </span>
             </button>
-            <a href="https://max.ru/id780453702801_bot?start=buy_nabor__site" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max')">
+            <a href="https://max.ru/id780453702801_bot?start=buy_nabor__site" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">🟣</span>
                 <span class="delivery-option-text">Купить в MAX
                     <span class="delivery-option-sub" id="buyMaxSub">Оплата → карты в боте</span>
                 </span>
             </a>
-            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor__site" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram')">
+            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor__site" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">📲</span>
                 <span class="delivery-option-text">Купить в Telegram
                     <span class="delivery-option-sub" id="buyTgSub">Оплата → карты в боте</span>

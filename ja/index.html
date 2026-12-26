@@ -1459,7 +1459,7 @@ function openBuyModal(e) {
     setBuyProduct(p);
     document.getElementById('buyModal').hidden = false;
     document.body.style.overflow = 'hidden';
-    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open');
+    if (typeof ym === 'function') ym(108565991, 'reachGoal', 'buy_modal_open', {product: p, lang: document.documentElement.lang || 'ru'});
 }
 // Сбой оплаты: вместо «ошибки» — куда написать (слово Сергея 05.10.2026). Адрес почты не показываем.
 var BUY_HELP = {"fail": "お支払いページを開けませんでした。ご連絡いただければ、ご注文をお手伝いします：", "title": "ご購入ありがとうございます！", "done": "数分以内に地図がメールで届きます（迷惑メールフォルダもご確認ください）。届かない場合やお支払いが完了しなかった場合は、ご連絡ください："};
@@ -1598,13 +1598,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     <span class="delivery-option-sub" id="buyEmailSub">お支払い → 地図とルートをメール2通で</span>
                 </span>
             </button>
-            <a href="https://max.ru/id780453702801_bot?start=buy_nabor" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max')">
+            <a href="https://max.ru/id780453702801_bot?start=buy_nabor" id="buyMaxLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_max',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">🟣</span>
                 <span class="delivery-option-text">MAXで購入
                     <span class="delivery-option-sub" id="buyMaxSub">お支払い → 地図とルートをボットで</span>
                 </span>
             </a>
-            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram')">
+            <a href="https://t.me/Avatarparkmap_bot?start=buy_nabor" id="buyTgLink" class="delivery-option" target="_blank" rel="noopener" onclick="if(typeof ym==='function')ym(108565991,'reachGoal','buy_via_telegram',{start:(this.href.split('start=')[1]||''),lang:document.documentElement.lang||'ru'})">
                 <span class="delivery-option-icon">📲</span>
                 <span class="delivery-option-text">Telegramで購入
                     <span class="delivery-option-sub" id="buyTgSub">お支払い → 地図とルートをボットで</span>
