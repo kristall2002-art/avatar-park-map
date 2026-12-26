@@ -8,9 +8,10 @@
   window.ym.l = 1 * new Date();
   window.loadYM = function () {
     if (on) return; on = true;
-    var s = document.createElement('script'); s.async = 1; s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + IDS[0];
-    document.head.appendChild(s);
     IDS.forEach(function (id) {
+      /* у каждого счётчика свой tag.js?id=…: в нём его настройки (ssr), с чужим он данных не шлёт — проверено 26.12.2026 */
+      var s = document.createElement('script'); s.async = 1; s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+      document.head.appendChild(s);
       ym(id, 'init', {ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer,
         url: location.href, accurateTrackBounce: true, trackLinks: true});
     });
