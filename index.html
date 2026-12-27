@@ -1597,16 +1597,16 @@ function resetPayButtons() {
     b2.disabled = false; b2.textContent = sbpLabel(c);
 }
 // Переход из поиска различаем по адресу, откуда пришли: yandex / google; свой сайт — как прямой заход (25.12.2026, замер поиска).
+// Откуда пришли: только название сайта (домен), без адреса страницы и запроса (решение KATE по #93, 27.12.2026).
 function refSource() {
     var r = document.referrer, h = '';
     if (!r) return 'direct';
-    try { h = new URL(r).hostname; } catch (e) { return 'referral'; }
-    if (/(^|\.)(yandex\.[a-z.]+|ya\.ru)$/.test(h)) return 'yandex';
-    if (/(^|\.)google\.[a-z.]+$/.test(h)) return 'google';
+    try { h = new URL(r).hostname.toLowerCase(); } catch (e) { return 'direct'; }
     if (h === location.hostname) return 'direct';
-    return 'referral';
+    return h.replace(/^www\./, '').slice(0, 64);
 }
-// Источник визита: utm_source из ссылки (VK/TG/MAX), запоминаем на сессию.
+// Источник визита: utm_source из ссылки (VK/TG/MAX) или домен — живёт в памяти вкладки (sessionStorage), cookie нет.
+// Уходит только счётчику, отдельным запросом без почты; в заказ не идёт (решение KATE по #93, 27.12.2026).
 // Наши проверки и роботы — источник «check», в сводку не идут: браузер под управлением скрипта (navigator.webdriver —
 // Playwright наших проверок), поисковые и прочие роботы по имени браузера, ссылка с ?utm_source=check (27.12.2026).
 // Ничего сверх этого не сохраняется.
@@ -1619,8 +1619,13 @@ function getSource() {
         if (isCheck()) return 'check';
         var s = new URLSearchParams(location.search).get('utm_source');
         if (s) { sessionStorage.setItem('apm_src', s); return s; }
-        return sessionStorage.getItem('apm_src') || refSource();
-    } catch (e) { return 'direct'; }
+        var st = sessionStorage.getItem('apm_src');
+        if (st) return st;
+        var r = refSource();
+        if (/(^|\.)(yoomoney|yookassa)\./.test(r)) return 'unknown';  // вернулись с оплаты в новой вкладке — источник не знаем
+        sessionStorage.setItem('apm_src', r);
+        return r;
+    } catch (e) { return 'unknown'; }
 }
 // Свой лёгкий трекинг воронки → /api/track (visit / buy_click / checkout).
 function track(event) {
@@ -1700,15 +1705,16 @@ async function submitBuyOrder(method) {
     document.getElementById('buyPayBtn').disabled = true;
     document.getElementById('buyPaySbpBtn').disabled = true;
     btn.textContent = 'Создаю платёж...';
+    track('checkout');
     try {
         var resp = await apiFetch('/create-order', {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({email: email, product: buyProduct, source: getSource(), method: method === 'sbp' ? 'sbp' : 'card', return_url: location.origin + location.pathname + '?paid=1'})
+            body: JSON.stringify({email: email, product: buyProduct, method: method === 'sbp' ? 'sbp' : 'card', return_url: location.origin + location.pathname + '?paid=1'})
         }, 80000);
         var data = await resp.json();
         if (data.pay_url) {
-            track('checkout');
+            track('pay_page');
             if (window.ymGoal) ymGoal('payment_redirect');
             window.location.href = data.pay_url;
         } else {
@@ -1722,8 +1728,8 @@ async function submitBuyOrder(method) {
 }
 // Intercept buy button clicks (non-anchor ones)
 document.addEventListener('DOMContentLoaded', function() {
-    if (/[?&]paid=1\b/.test(location.search)) showPaidThanks();
-    track('visit');
+    if (/[?&]paid=1\b/.test(location.search)) { showPaidThanks(); track('paid'); }
+    else track('visit');
     var btns = document.querySelectorAll('.buy-btn');
     for (var i = 0; i < btns.length; i++) {
         var href = btns[i].getAttribute('href') || '';
