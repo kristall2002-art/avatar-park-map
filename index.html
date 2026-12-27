@@ -1607,8 +1607,16 @@ function refSource() {
     return 'referral';
 }
 // Источник визита: utm_source из ссылки (VK/TG/MAX), запоминаем на сессию.
+// Наши проверки и роботы — источник «check», в сводку не идут: браузер под управлением скрипта (navigator.webdriver —
+// Playwright наших проверок), поисковые и прочие роботы по имени браузера, ссылка с ?utm_source=check (27.12.2026).
+// Ничего сверх этого не сохраняется.
+var BOT_UA = /googlebot|google-inspectiontool|yandex(bot|renderresources|metrika|images|direct)|bingbot|applebot|duckduckbot|petalbot|crawler|spider|headlesschrome|lighthouse|telegrambot|vkshare|facebookexternalhit|semrush|ahrefs|mj12bot|dotbot/i;
+function isCheck() {
+    try { return navigator.webdriver === true || BOT_UA.test(navigator.userAgent || ''); } catch (e) { return false; }
+}
 function getSource() {
     try {
+        if (isCheck()) return 'check';
         var s = new URLSearchParams(location.search).get('utm_source');
         if (s) { sessionStorage.setItem('apm_src', s); return s; }
         return sessionStorage.getItem('apm_src') || refSource();
