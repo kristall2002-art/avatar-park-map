@@ -1607,16 +1607,15 @@ function refSource() {
 }
 // Источник визита: utm_source из ссылки (VK/TG/MAX) или домен — живёт в памяти вкладки (sessionStorage), cookie нет.
 // Уходит только счётчику, отдельным запросом без почты; в заказ не идёт (решение KATE по #93, 27.12.2026).
-// Наши проверки и роботы — источник «check», в сводку не идут: браузер под управлением скрипта (navigator.webdriver —
-// Playwright наших проверок), поисковые и прочие роботы по имени браузера, ссылка с ?utm_source=check (27.12.2026).
-// Ничего сверх этого не сохраняется.
+// Наши проверки и роботы — пометка check (источник остаётся виден в отдельном показе проверок, в общую сводку не идут):
+// браузер под управлением скрипта (navigator.webdriver — Playwright наших проверок), поисковые и прочие роботы по имени
+// браузера, ссылка с ?utm_source=check (27.12.2026). Ничего сверх этого не сохраняется.
 var BOT_UA = /googlebot|google-inspectiontool|yandex(bot|renderresources|metrika|images|direct)|bingbot|applebot|duckduckbot|petalbot|crawler|spider|headlesschrome|lighthouse|telegrambot|vkshare|facebookexternalhit|semrush|ahrefs|mj12bot|dotbot/i;
 function isCheck() {
     try { return navigator.webdriver === true || BOT_UA.test(navigator.userAgent || ''); } catch (e) { return false; }
 }
 function getSource() {
     try {
-        if (isCheck()) return 'check';
         var s = new URLSearchParams(location.search).get('utm_source');
         if (s) { sessionStorage.setItem('apm_src', s); return s; }
         var st = sessionStorage.getItem('apm_src');
@@ -1632,7 +1631,7 @@ function track(event) {
     try {
         apiFetch('/track', {
             method: 'POST', headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({event: event, source: getSource()}), keepalive: true
+            body: JSON.stringify({event: event, source: getSource(), check: isCheck() ? 1 : 0}), keepalive: true
         }).catch(function(){});
     } catch (e) {}
 }
