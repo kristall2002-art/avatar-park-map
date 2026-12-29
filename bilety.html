@@ -113,6 +113,6 @@ function ymConsent(v){ try { localStorage.setItem('ym_consent', v); } catch (e) 
 <script>(function(){var P="bilety";function g(n,x){if(window.ymGoal){x=x||{};x.page=P;ymGoal(n,x);}}
 document.querySelectorAll('.cta a, .top a[href^="./#"]').forEach(function(a){a.addEventListener('click',function(){g('article_to_buy',{to:a.getAttribute('href')});});});
 var c=document.querySelector('section.cta');if(c&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){g('article_read_end');io.disconnect();}});io.observe(c);}})();</script>
-<script src="sale.js?v=1"></script>
+<script src="sale.js?v=2"></script>
 </body>
 </html>
