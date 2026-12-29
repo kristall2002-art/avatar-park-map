@@ -162,6 +162,7 @@ input[type=email]:focus{border-color:var(--acc)}
 </section>
 
 </div>
+<script src="../sale.js?v=2"></script><!-- новогодняя распродажа набора до 05.01.2027 -->
 <script>
 (function () {
   var API = 'https://rinazolotareva.ru/avatar-api/';
@@ -173,6 +174,11 @@ input[type=email]:focus{border-color:var(--acc)}
     ru: {title: 'Только карта парка Аватар с переводом на русский', price: 250, stars: 150, img: '../img/frag_ru_avatar.jpg'},
     nabor: {title: 'Полный набор: 5 карт на русском и маршруты по точкам', price: 500, stars: 300, img: '../img/ru_1_obrazec_sq.jpg'}
   };
+  // распродажа (sale.js): цена и звёзды набора — как у сервера (nabor.price, bot.star_price), в той же пропорции
+  if (window.APM_SALE) {
+    PRODUCTS.nabor.old = APM_SALE.old; PRODUCTS.nabor.price = APM_SALE.price; PRODUCTS.nabor.stars = 180;
+    document.querySelectorAll('.tgonly').forEach(function (e) { e.innerHTML = e.innerHTML.replace('★</span> 300 звёзд', '★</span> 180 звёзд'); });
+  }
   var SAMPLES = ['ru_1_obrazec_sq', 'ru_2_vhody_legenda_sq', 'ru_3_lift_baylun_sq', 'ru_4_vhod_ulinyuan_sq',
                  'frag_nabor_gajd', 'tm_1_kak_podnyatsya_sq', 'tm_2_skhema_sq', 'tm_3_ploshchad_sq', 'tm_4_vershina_sq',
                  'frag_nabor_gorod'];
@@ -218,7 +224,7 @@ input[type=email]:focus{border-color:var(--acc)}
 
   function checkout(key) {
     product = key; var p = PRODUCTS[key];
-    $('c-img').src = p.img; $('c-title').textContent = p.title; $('c-price').textContent = p.price + ' ₽';
+    $('c-img').src = p.img; $('c-title').textContent = p.title; $('c-price').innerHTML = (p.old ? '<s style="opacity:.6">' + p.old + ' ₽</s> ' : '') + p.price + ' ₽' + (p.old ? ' до 5 января' : '');
     $('b-card').textContent = 'Оплатить картой — ' + p.price + ' ₽';
     $('b-sbp').textContent = 'Оплатить через СБП — ' + p.price + ' ₽';
     $('b-stars').textContent = 'Оплатить звёздами — ★ ' + p.stars;
