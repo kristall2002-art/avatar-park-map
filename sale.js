@@ -39,7 +39,7 @@
   bar.className = 'sale-bar';
   var buy = document.getElementById('buy') ? '#buy' : 'https://kristall2002-art.github.io/avatar-park-map/#buy';
   if (/\/app\//.test(location.pathname)) buy = '';  // «Магазин» в боте: карточки ниже, ссылка не нужна
-  bar.innerHTML = '🎁 Новогодний подарок: полный набор <s>500 ₽</s> <b>300 ₽</b> до 5 января включительно. Мы уговорили начальство!' +
+  bar.innerHTML = '🎁 Новогодний подарок: полный набор <s>500&nbsp;₽</s> <b>300&nbsp;₽</b> до&nbsp;5&nbsp;января. Мы уговорили начальство!' +
     (buy ? '<a href="' + buy + '">Смотреть набор</a>' : '');
   document.body.insertBefore(bar, document.body.firstChild);
 })();
