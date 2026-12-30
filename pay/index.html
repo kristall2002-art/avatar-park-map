@@ -6,9 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Оплата — Карта парка Аватар</title>
-<!-- Переход к оплате ЮKassa (задание KATE 88787c54, 30.12.2026). На iPhone страница ЮKassa во встроенном окне
-     Telegram открывалась белой, а в Safari — нормально: здесь встроенное окно iPhone открывает оплату в Safari
-     (x-safari-https), остальные сразу уходят на ЮKassa. Пускает только на страницы оплаты ЮKassa. -->
 <style>
  body{margin:0;font:18px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f6f8;color:#1c2430}
  .w{max-width:440px;margin:0 auto;padding:28px 20px}
@@ -27,10 +24,10 @@
  <div id="go"><p>Открываем страницу оплаты…</p></div>
  <div id="ios" hidden>
   <h1>Оплата заказа</h1>
-  <p>Чтобы страница оплаты открылась правильно, откройте её в Safari:</p>
+  <p id="tip">Чтобы страница оплаты открылась правильно, откройте её в Safari:</p>
   <a class="b p" id="safari" href="#">Открыть оплату в Safari</a>
   <a class="b s" id="here" href="#">Открыть здесь</a>
-  <p class="n">Если страница белая: нажмите «⋯» или значок компаса вверху и выберите «Открыть в Safari».</p>
+  <p class="n" id="tip2">Если страница белая: нажмите «⋯» или значок компаса вверху и выберите «Открыть в Safari».</p>
  </div>
  <div id="bad" hidden>
   <h1>Ссылка устарела</h1>
@@ -61,6 +58,8 @@
     document.getElementById("safari").textContent = "Перейти к оплате";
     document.getElementById("safari").href = u;
     document.getElementById("here").hidden = true;
+    document.getElementById("tip").hidden = true;
+    document.getElementById("tip2").hidden = true;
   } else {
     setTimeout(function () { location.href = "x-safari-" + u; }, 300);
   }
