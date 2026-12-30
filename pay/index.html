@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Оплата — Карта парка Аватар</title>
+<!-- Переход к оплате ЮKassa (задание KATE 88787c54, 30.12.2026). На iPhone страница ЮKassa во встроенном окне
+     Telegram открывалась белой, а в Safari — нормально: здесь встроенное окно iPhone открывает оплату в Safari
+     (x-safari-https), остальные сразу уходят на ЮKassa. Пускает только на страницы оплаты ЮKassa. -->
+<style>
+ body{margin:0;font:18px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f4f6f8;color:#1c2430}
+ .w{max-width:440px;margin:0 auto;padding:28px 20px}
+ h1{font-size:22px;margin:0 0 14px}
+ p{margin:0 0 16px}
+ a.b{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:18px 14px;margin:0 0 14px;font-weight:600}
+ a.p{background:#1a73e8;color:#fff;font-size:20px}
+ a.s{background:#fff;color:#1a73e8;border:2px solid #1a73e8}
+ .n{font-size:15px;color:#5a6472}
+ .ua{font-size:11px;color:#a0a8b4;word-break:break-all;margin-top:28px}
+ [hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+ <div id="go"><p>Открываем страницу оплаты…</p></div>
+ <div id="ios" hidden>
+  <h1>Оплата заказа</h1>
+  <p>Чтобы страница оплаты открылась правильно, откройте её в Safari:</p>
+  <a class="b p" id="safari" href="#">Открыть оплату в Safari</a>
+  <a class="b s" id="here" href="#">Открыть здесь</a>
+  <p class="n">Если страница белая: нажмите «⋯» или значок компаса вверху и выберите «Открыть в Safari».</p>
+ </div>
+ <div id="bad" hidden>
+  <h1>Ссылка устарела</h1>
+  <p>Вернитесь в чат с ботом и нажмите «Оплатить» ещё раз.</p>
+ </div>
+ <div class="ua" id="ua"></div>
+</div>
+<script>
+(function () {
+  var u = new URLSearchParams(location.search).get("u") || "";
+  if (!/^https:\/\/yoomoney\.ru\/checkout\/payments\/v2\/contract(\/sbp)?\?orderId=[0-9a-f-]{36}$/.test(u)) {
+    document.getElementById("go").hidden = true;
+    document.getElementById("bad").hidden = false;
+    return;
+  }
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!ios) { location.replace(u); return; }
+  var safariLike = /Version\/[\d.]+.*Mobile\/\S+ Safari\//.test(ua) &&
+    !/CriOS|FxiOS|EdgiOS|YaBrowser|OPiOS|Telegram|OneMe|MAX|FBAN|FBAV|Instagram|VKClient/.test(ua) &&
+    !window.TelegramWebviewProxy;
+  document.getElementById("safari").href = "x-safari-" + u;
+  document.getElementById("here").href = u;
+  document.getElementById("go").hidden = true;
+  document.getElementById("ios").hidden = false;
+  document.getElementById("ua").textContent = ua;
+  if (safariLike) {
+    document.getElementById("safari").textContent = "Перейти к оплате";
+    document.getElementById("safari").href = u;
+    document.getElementById("here").hidden = true;
+  } else {
+    setTimeout(function () { location.href = "x-safari-" + u; }, 300);
+  }
+})();
+</script>
+</body>
+</html>
