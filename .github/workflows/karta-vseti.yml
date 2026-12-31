@@ -35,7 +35,8 @@ jobs:
       - name: Копия закрыта от поиска, ссылки плашки — на этот адрес
         run: |
           printf 'User-agent: Yandex\nDisallow: /\n\nUser-agent: *\nAllow: /\n' > robots.txt
-          find . -name '*.html' -not -path './.git/*' -print0 | xargs -0 sed -i '0,/<head[^>]*>/s//&\n<meta name="robots" content="noindex, follow">/'
+          find . -name '*.html' -not -path './.git/*' -print0 | xargs -0 sed -i -E 's#<meta name="(robots|googlebot|yandex)" content="[^"]*"#<meta name="\1" content="noindex, follow"#g'
+          find . -name '*.html' -not -path './.git/*' -print0 | xargs -0 grep -L 'name="robots"' | while read -r f; do sed -i '0,/<head[^>]*>/s//&\n<meta name="robots" content="noindex, follow">/' "$f"; done
           [ -f sale.js ] && sed -i 's#https://kristall2002-art.github.io/avatar-park-map/#https://karta.vseti-site.ru/#g' sale.js || true
           missing=$(find . -name '*.html' -not -path './.git/*' -print0 | xargs -0 grep -L 'name="robots" content="noindex' || true)
           [ -z "$missing" ] || { echo "без noindex: $missing"; exit 1; }
