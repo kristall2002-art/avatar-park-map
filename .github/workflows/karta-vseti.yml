@@ -1,0 +1,46 @@
+# https://karta.vseti-site.ru — та же копия сайта, что github.io/avatar-park-map (Проектирование 98ff8a73, решение KATE по #137, 31.12.2026).
+# Один git push из ~/avatar-park-map уходит в оба репозитория; здесь выкладывается только второй, поэтому файла CNAME в ветке нет и быть не должно:
+# с ним старый адрес начал бы уводить на новый. Адрес привязан в настройках Pages репозитория avatar-park-map-vseti.
+# Для поиска копия закрыта только при выкладке, в ветке ничего не меняется: robots.txt этого репозитория на github.io не действует,
+# там читается корневой kristall2002-art.github.io/robots.txt, а на karta.vseti-site.ru — этот. Яндексу обход закрыт,
+# остальным открыт, чтобы они видели noindex на каждой странице; canonical — прежний адрес.
+name: karta.vseti-site.ru
+# Собирается всегда из прежнего репозитория: новости сайта воркер пишет туда через API (ежедневно в 13:00 UTC), сюда они не приходят —
+# поэтому ещё и выкладка по расписанию после него.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '25 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  site:
+    if: github.repository == 'kristall2002-art/avatar-park-map-vseti'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kristall2002-art/avatar-park-map
+          ref: master
+      - name: Копия закрыта от поиска, ссылки плашки — на этот адрес
+        run: |
+          printf 'User-agent: Yandex\nDisallow: /\n\nUser-agent: *\nAllow: /\n' > robots.txt
+          find . -name '*.html' -not -path './.git/*' -print0 | xargs -0 sed -i '0,/<head[^>]*>/s//&\n<meta name="robots" content="noindex, follow">/'
+          [ -f sale.js ] && sed -i 's#https://kristall2002-art.github.io/avatar-park-map/#https://karta.vseti-site.ru/#g' sale.js || true
+          missing=$(find . -name '*.html' -not -path './.git/*' -print0 | xargs -0 grep -L 'name="robots" content="noindex' || true)
+          [ -z "$missing" ] || { echo "без noindex: $missing"; exit 1; }
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - uses: actions/deploy-pages@v5
