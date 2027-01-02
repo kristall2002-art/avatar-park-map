@@ -1597,43 +1597,9 @@ function resetPayButtons() {
     b2.disabled = false; b2.textContent = sbpLabel(c);
 }
 // Переход из поиска различаем по адресу, откуда пришли: yandex / google; свой сайт — как прямой заход (25.12.2026, замер поиска).
-// Откуда пришли: только название сайта (домен), без адреса страницы и запроса (решение KATE по #93, 27.12.2026).
-function refSource() {
-    var r = document.referrer, h = '';
-    if (!r) return 'direct';
-    try { h = new URL(r).hostname.toLowerCase(); } catch (e) { return 'direct'; }
-    if (h === location.hostname) return 'direct';
-    return h.replace(/^www\./, '').slice(0, 64);
-}
-// Источник визита: utm_source из ссылки (VK/TG/MAX) или домен — живёт в памяти вкладки (sessionStorage), cookie нет.
-// Уходит только счётчику, отдельным запросом без почты; в заказ не идёт (решение KATE по #93, 27.12.2026).
-// Наши проверки и роботы — пометка check (источник остаётся виден в отдельном показе проверок, в общую сводку не идут):
-// браузер под управлением скрипта (navigator.webdriver — Playwright наших проверок), поисковые и прочие роботы по имени
-// браузера, ссылка с ?utm_source=check (27.12.2026). Ничего сверх этого не сохраняется.
-var BOT_UA = /googlebot|google-inspectiontool|yandex(bot|renderresources|metrika|images|direct)|bingbot|applebot|duckduckbot|petalbot|crawler|spider|headlesschrome|lighthouse|telegrambot|vkshare|facebookexternalhit|semrush|ahrefs|mj12bot|dotbot/i;
-function isCheck() {
-    try { return navigator.webdriver === true || BOT_UA.test(navigator.userAgent || ''); } catch (e) { return false; }
-}
-function getSource() {
-    try {
-        var s = new URLSearchParams(location.search).get('utm_source');
-        if (s) { sessionStorage.setItem('apm_src', s); return s; }
-        var st = sessionStorage.getItem('apm_src');
-        if (st) return st;
-        var r = refSource();
-        if (/(^|\.)(yoomoney|yookassa)\./.test(r)) return 'unknown';  // вернулись с оплаты в новой вкладке — источник не знаем
-        sessionStorage.setItem('apm_src', r);
-        return r;
-    } catch (e) { return 'unknown'; }
-}
-// Свой лёгкий трекинг воронки → /api/track (visit / buy_click / checkout).
+// Наш счётчик (источник, страница, пометка наших проверок) — в ym.js, общем для всех страниц; без него покупка работает как обычно.
 function track(event) {
-    try {
-        apiFetch('/track', {
-            method: 'POST', headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({event: event, source: getSource(), check: isCheck() ? 1 : 0}), keepalive: true
-        }).catch(function(){});
-    } catch (e) {}
+    if (window.apmTrack) window.apmTrack(event);
 }
 function openBuyModal(e) {
     var p = 'nabor';
